@@ -4,6 +4,12 @@ Team Apex built this SQL workspace so students can try a query, inspect the resu
 
 **React · TypeScript · Python · FastAPI · SQLite**
 
+**[Run SQL in your browser](https://o5pratik.github.io/pratik-raj-cyber-portfolio/demos/apex/)** · [48-second walkthrough](https://o5pratik.github.io/pratik-raj-cyber-portfolio/media/apex.mp4) · [Automated checks](https://github.com/o5pratik/ai-dbms-virtual-mentor/actions/workflows/checks.yml)
+
+Try changing the score threshold or joining the Student and Department tables. The sample database resets at each step. No account is required.
+
+<a href="https://o5pratik.github.io/pratik-raj-cyber-portfolio/demos/apex/"><img src="https://o5pratik.github.io/pratik-raj-cyber-portfolio/media/apex-3.png" alt="Editable join and SQLite results" width="690"></a>
+
 [Architecture](docs/architecture.md) · [Local setup](#prerequisites) · [Hosted lab](https://apexdb-mentor-team-apex.pratik02raj.chatgpt.site/) (ChatGPT sign-in required)
 
 ## Explore the code
@@ -20,6 +26,17 @@ Team Apex built this SQL workspace so students can try a query, inspect the resu
 - **Project structure:** React/TypeScript frontend, local FastAPI backend, and hosted API routes. See [the architecture notes](docs/architecture.md) for the request flow and security boundary.
 
 ## Architecture
+
+```mermaid
+flowchart LR
+    A[React editor] --> B[Editable lab]
+    B --> C[Browser worker with SQLite]
+    A --> D[Read-only practice]
+    D --> E[FastAPI or hosted API]
+    E --> F[CollegeDB]
+    A --> G[Tutor request]
+    G --> H[Explanation or built-in fallback]
+```
 
 - **Frontend:** React, TypeScript, Tailwind CSS, Monaco Editor, Vinext/Vite
 - **Local backend:** Python, FastAPI, Pydantic
@@ -61,7 +78,7 @@ See [docs/architecture.md](docs/architecture.md) for the request flow and securi
 ## Install
 
 ```powershell
-npm install
+npm ci
 python -m venv .venv
 .venv\Scripts\Activate.ps1
 python -m pip install -r backend\requirements.txt
@@ -147,12 +164,17 @@ SQL Workspace starts in **Editable SQL** mode using a clean `ProgramDB` inside a
 
 ## Tests and build
 
+The [SQL lab workflow](.github/workflows/checks.yml) checks the Python backend, browser SQL and per-user state. It also verifies that the tracked sample database stays unchanged.
+
 ```powershell
 python -m unittest discover -s backend\tests -v
+npm run test:sql-lab
+npm run test:user-isolation
 npm run build
 ```
 
-## Roadmap
+<details>
+<summary>Development history and roadmap</summary>
 
 1. **Completed — Phase 2:** AI explanations, natural-language suggestions, and error fixes.
 2. **Completed — Phase 3:** schema analyzer, entity/key detection, ER diagrams, relationships, and cardinality.
@@ -186,3 +208,5 @@ npm run build
 30. **Completed — Phase 31:** AI-generated GATE-style DBMS practice quizzes with topic and difficulty controls, automatic scoring, explanations, and offline fallback questions.
 31. **Completed — Phase 32:** horizontal primary navigation and a topic-wise GATE PYQ practice bank with 38 questions, filters, search, shuffle, scoring, and explanations.
 32. **Completed — Phase 33:** shared student leaderboard with account-linked quiz submissions, points, accuracy, session totals, podium cards, and perfect-score bonuses.
+
+</details>
