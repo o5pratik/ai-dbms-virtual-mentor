@@ -1,4 +1,5 @@
 import sqlite3
+from contextlib import closing
 from pathlib import Path
 
 
@@ -121,7 +122,7 @@ INSERT OR IGNORE INTO Enrollment VALUES
 
 def initialize_database() -> Path:
     DATABASE_DIR.mkdir(parents=True, exist_ok=True)
-    with sqlite3.connect(DATABASE_PATH) as connection:
+    with closing(sqlite3.connect(DATABASE_PATH)) as connection, connection:
         connection.executescript(SCHEMA_SQL)
         connection.executescript(SEED_SQL)
     return DATABASE_PATH

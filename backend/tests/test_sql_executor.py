@@ -1,9 +1,11 @@
 import unittest
 
+from backend.tests.db_fixture import IsolatedDatabaseTest
+
 from backend.sql_executor import QueryRejectedError, execute_read_only_query, explain_read_only_query
 
 
-class SqlExecutorTests(unittest.TestCase):
+class SqlExecutorTests(IsolatedDatabaseTest):
     def test_join_query_returns_expected_students(self) -> None:
         result = execute_read_only_query(
             """

@@ -1,13 +1,17 @@
 import sqlite3
 
-from .database import DATABASE_PATH, initialize_database
+from collections.abc import Iterator
+from contextlib import closing, contextmanager
+
+from .database import initialize_database
 
 
-def _connect() -> sqlite3.Connection:
-    initialize_database()
-    connection = sqlite3.connect(DATABASE_PATH)
-    connection.row_factory = sqlite3.Row
-    return connection
+@contextmanager
+def _connect() -> Iterator[sqlite3.Connection]:
+    # The transaction context commits or rolls back before closing the handle.
+    with closing(sqlite3.connect(initialize_database())) as connection, connection:
+        connection.row_factory = sqlite3.Row
+        yield connection
 
 
 def record_history(query: str, success: bool, row_count: int, execution_time: float, error: str | None = None) -> None:

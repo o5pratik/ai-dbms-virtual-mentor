@@ -1,9 +1,11 @@
 import unittest
 
+from backend.tests.db_fixture import IsolatedDatabaseTest
+
 from backend.schema_analyzer import analyze_schema
 
 
-class SchemaAnalysisTests(unittest.TestCase):
+class SchemaAnalysisTests(IsolatedDatabaseTest):
     def test_schema_detects_entities_keys_and_relationships(self) -> None:
         response = analyze_schema()
         names = {table["name"] for table in response["tables"]}

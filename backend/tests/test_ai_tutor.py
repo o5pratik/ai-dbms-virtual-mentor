@@ -1,11 +1,13 @@
 import os
 import unittest
+
+from backend.tests.db_fixture import IsolatedDatabaseTest
 from unittest.mock import patch
 
 from backend.ai_tutor import explain_query, fix_query, suggest_query
 
 
-class AiTutorFallbackTests(unittest.TestCase):
+class AiTutorFallbackTests(IsolatedDatabaseTest):
     def setUp(self) -> None:
         self.no_groq_key = patch.dict(os.environ, {"GROQ_API_KEY": ""})
         self.no_groq_key.start()

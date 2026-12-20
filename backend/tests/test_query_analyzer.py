@@ -1,9 +1,11 @@
 import unittest
 
+from backend.tests.db_fixture import IsolatedDatabaseTest
+
 from backend.query_analyzer import analyze_sql
 
 
-class QueryAnalyzerTests(unittest.TestCase):
+class QueryAnalyzerTests(IsolatedDatabaseTest):
     def test_query_flow_follows_logical_execution_order(self) -> None:
         analysis = analyze_sql("""SELECT s.name, c.course_name
 FROM Student AS s

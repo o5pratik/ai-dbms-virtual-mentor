@@ -1,5 +1,7 @@
 import unittest
 
+from backend.tests.db_fixture import IsolatedDatabaseTest
+
 from backend.productivity_store import (
     clear_challenge_progress,
     clear_history,
@@ -15,7 +17,7 @@ from backend.productivity_store import (
 )
 
 
-class ProductivityStoreTests(unittest.TestCase):
+class ProductivityStoreTests(IsolatedDatabaseTest):
     def tearDown(self) -> None:
         clear_challenge_progress()
         clear_history()

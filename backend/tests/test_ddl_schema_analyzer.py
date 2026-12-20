@@ -1,5 +1,7 @@
 import unittest
 
+from backend.tests.db_fixture import IsolatedDatabaseTest
+
 from backend.ddl_schema_analyzer import analyze_ddl_schema
 
 
@@ -18,7 +20,7 @@ CREATE TABLE Book (
 """
 
 
-class DdlSchemaAnalyzerTests(unittest.TestCase):
+class DdlSchemaAnalyzerTests(IsolatedDatabaseTest):
     def test_detects_tables_columns_keys_and_relationships(self) -> None:
         schema = analyze_ddl_schema(DDL)
         self.assertEqual(schema["totals"], {"tables": 2, "columns": 6, "primary_keys": 2, "foreign_keys": 1})

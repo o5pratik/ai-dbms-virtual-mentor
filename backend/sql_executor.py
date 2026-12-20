@@ -1,3 +1,4 @@
+from contextlib import closing
 import re
 import sqlite3
 from dataclasses import dataclass
@@ -67,7 +68,7 @@ def _authorize(action: int, parameter_one: str | None, parameter_two: str | None
 def execute_read_only_query(query: str) -> ExecutionResult:
     _validate_query(query)
     started = perf_counter()
-    with open_read_only_connection() as connection:
+    with closing(open_read_only_connection()) as connection:
         connection.set_authorizer(_authorize)
         remaining_steps = MAX_VM_STEPS
 
@@ -97,7 +98,7 @@ def explain_read_only_query(query: str) -> dict:
         raise QueryRejectedError("Execution plans are available only for SELECT and WITH queries.")
     if ";" in statement:
         raise QueryRejectedError("Generate a plan for one SQL statement at a time.")
-    with open_read_only_connection() as connection:
+    with closing(open_read_only_connection()) as connection:
         connection.set_authorizer(_authorize)
         rows = connection.execute(f"EXPLAIN QUERY PLAN {statement}").fetchall()
 
