@@ -1,8 +1,16 @@
 # ApexDB Mentor
 
-A SQL learning workspace built by Team Apex. Students can write and run SQLite programs, inspect results and ER diagrams, work through guided challenges, and ask a context-aware AI mentor. A separate CollegeDB is available for read-only reference queries.
+Team Apex built this SQL workspace so students can try a query, inspect the result and see how tables relate. Students can edit their own SQLite database while a separate CollegeDB stays available for read-only practice.
 
-[Open the hosted workspace](https://apexdb-mentor-team-apex.pratik02raj.chatgpt.site/) (ChatGPT sign-in required), or follow the [local setup](#prerequisites) below. The hosted page was reachable when this README was updated; it requires sign-in before the workspace can be used.
+**React · TypeScript · Python · FastAPI · SQLite**
+
+[Architecture](docs/architecture.md) · [Local setup](#prerequisites) · [Hosted lab](https://apexdb-mentor-team-apex.pratik02raj.chatgpt.site/) (ChatGPT sign-in required)
+
+## Explore the code
+
+- **Run a query** — Follow the [local execution route](backend/routes/execute.py) into the [SQL executor](backend/sql_executor.py) and [its tests](backend/tests/test_sql_executor.py).
+- **Visualize a schema** — Compare the [DDL analyzer](backend/ddl_schema_analyzer.py) with the [interactive ER diagram](frontend/src/components/ErDiagram.tsx).
+- **Explain a result** — Review the [tutor implementation](backend/ai_tutor.py) and [test cases](backend/tests/test_ai_tutor.py).
 
 ## At a glance
 
@@ -10,8 +18,6 @@ A SQL learning workspace built by Team Apex. Students can write and run SQLite p
 - **Learning tools:** schema exploration, ER diagrams, guided SQL challenges, query plans, and progress tracking.
 - **AI assistance:** optional Groq-backed explanations with a built-in fallback; suggested SQL is reviewed before it runs.
 - **Project structure:** React/TypeScript frontend, local FastAPI backend, and hosted API routes. See [the architecture notes](docs/architecture.md) for the request flow and security boundary.
-
-The detailed architecture, setup, API reference, and development history follow.
 
 ## Architecture
 
